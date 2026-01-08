@@ -9,9 +9,7 @@
     <script>
 
         /* Exercício 01
-        - Cria uma função anónima que seja logo executada, e que faça console.log da string isto foi demasiado rápido!;
-        - Cria uma closure que construa campos de um formulário. Na primeira função devemos passar o nome do campo, e na
-        segunda função devemos passar o resultado. Deverá gerar algo como: Nome: Vitor */
+        - Cria uma função anónima que seja logo executada, e que faça console.log da string isto foi demasiado rápido!; */
 
         (function () {
             console.log("Isto foi demasiado rápido!");
@@ -23,14 +21,14 @@
         Deverá gerar algo como: Nome: Vitor */
 
         /*
-        function formulario(nome) {
+        function formulario(nomeCampo) {
             return function(resultado) {
-                return `${nome}: ${resultado}`;
+                return `${nomeCampo}: ${resultado}`;
             };
         };
         */
 
-        const formulario = (nome) => (resultado) => `${nome}: ${resultado}`;
+        const formulario = (nomeCampo) => (resultado) => `${nomeCampo}: ${resultado}`;
 
         console.log(formulario("Nome")("Paulo")); //teste bem sucedido!
 
@@ -75,7 +73,7 @@
 
         // Cria uma função que devolva as empresas iniciadas após 1987;
 
-        const apos1987 = () => companies.filter(company => company.start > 1987);
+        const apos1987 = (ano = 1987) => companies.filter(company => company.start > ano);
 
         console.log(apos1987()); //teste bem sucedido!
         
@@ -103,7 +101,7 @@
 
         // Cria uma função que avalia as empresas que tenham uma data de início superior a 1996 e inferior a 2004, inclusivé.
 
-        const dataEntre = () => companies.filter(company => company.start >= 1996 && company.start <= 2004);
+        const dataEntre = (superior = 1996, inferior = 2004 ) => companies.filter(company => company.start >= superior && company.start <= inferior);
 
         console.log(dataEntre()); //teste bem sucedido! 
 
